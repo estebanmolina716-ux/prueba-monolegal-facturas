@@ -1,0 +1,214 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f6fb;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: #1e293b;
+}
+
+.contenedor {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 28px 56px;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #1e3a8a 0%, #4338ca 55%, #6d28d9 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px -12px rgba(67, 56, 202, .55);
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.encabezado p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, .8);
+}
+
+/* ---------- Botón ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #3730a3;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .18);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .25);
+}
+
+.boton:disabled {
+  opacity: .75;
+  cursor: progress;
+}
+
+/* ---------- Alertas ---------- */
+.alerta {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  border: 1px solid #bbf7d0;
+  border-left: 5px solid #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
+  font-size: 14.5px;
+}
+
+.alerta.error {
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.alerta ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+/* ---------- Tarjetas de totales ---------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #fff;
+  border-top: 4px solid #6366f1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 6px 18px -8px rgba(15, 23, 42, .12);
+}
+
+.tarjeta[data-estado="PrimerRecordatorio"]  { border-top-color: #f59e0b; }
+.tarjeta[data-estado="SegundoRecordatorio"] { border-top-color: #f97316; }
+.tarjeta[data-estado="Desactivado"]         { border-top-color: #ef4444; }
+
+.etiqueta {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #64748b;
+}
+
+.numero {
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.tarjeta[data-estado="PrimerRecordatorio"]  .numero { color: #b45309; }
+.tarjeta[data-estado="SegundoRecordatorio"] .numero { color: #c2410c; }
+.tarjeta[data-estado="Desactivado"]         .numero { color: #b91c1c; }
+
+/* ---------- Tabla ---------- */
+.tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 10px 24px -12px rgba(15, 23, 42, .15);
+}
+
+.tabla thead th {
+  padding: 15px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #475569;
+}
+
+.tabla tbody td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14.5px;
+  color: #334155;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla tbody tr:hover {
+  background: #f8faff;
+}
+
+.tabla tbody td:first-child {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tabla tbody td:nth-child(4) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- Etiqueta de estado ---------- */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.estado[data-estado="PrimerRecordatorio"]  { background: #fef3c7; color: #a16207; }
+.estado[data-estado="SegundoRecordatorio"] { background: #ffedd5; color: #c2410c; }
+.estado[data-estado="Desactivado"]         { background: #fee2e2; color: #b91c1c; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .contenedor { padding: 20px 14px; }
+  .encabezado { padding: 22px; }
+  .tabla { display: block; overflow-x: auto; }
+}

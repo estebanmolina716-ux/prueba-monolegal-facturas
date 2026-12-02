@@ -1,0 +1,72 @@
+<main class="contenedor">
+  <header class="encabezado">
+    <div>
+      <h1>Recordatorios de facturas</h1>
+      <p>Resumen de facturas por cliente y estado</p>
+    </div>
+    <button class="boton" (click)="procesar()" [disabled]="procesando() || cargando()">
+      {{ procesando() ? 'Procesando… (puede tardar un minuto)' : 'Procesar recordatorios' }}
+    </button>
+  </header>
+
+  @if (error()) {
+    <div class="alerta error">{{ error() }}</div>
+  }
+
+  @if (resultado(); as r) {
+    <div class="alerta" [class.error]="r.fallidas > 0">
+      <strong>Proceso terminado:</strong> {{ r.procesadas }} procesadas, {{ r.fallidas }} con error.
+      <ul>
+        @for (linea of r.detalle; track $index) {
+          <li>{{ linea }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (resumen(); as datos) {
+    <section class="tarjetas">
+      <div class="tarjeta">
+        <span class="etiqueta">Total facturas</span>
+        <span class="numero">{{ datos.total }}</span>
+      </div>
+      @for (estado of estados; track estado.clave) {
+        <div class="tarjeta" [attr.data-estado]="estado.clave">
+          <span class="etiqueta">{{ estado.nombre }}</span>
+          <span class="numero">{{ datos.porEstado[estado.clave] ?? 0 }}</span>
+        </div>
+      }
+      <div class="tarjeta">
+        <span class="etiqueta">Valor total</span>
+        <span class="numero">{{ datos.valorTotal | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</span>
+      </div>
+    </section>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Factura</th>
+          <th>Cliente</th>
+          <th>Correo</th>
+          <th>Valor</th>
+          <th>Vencimiento</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (f of datos.facturas; track f.id) {
+          <tr>
+            <td>{{ f.numero }}</td>
+            <td>{{ f.cliente }}</td>
+            <td>{{ f.email }}</td>
+            <td>{{ f.valor | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</td>
+            <td>{{ f.fechaVencimiento | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+            <td><span class="estado" [attr.data-estado]="f.estado">{{ nombreEstado(f.estado) }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else if (cargando()) {
+    <p>Cargando facturas…</p>
+  }
+</main>
