@@ -28,5 +28,6 @@ public class SmtpEmailService : IEmailService
         await smtp.AuthenticateAsync(_config.Usuario, _config.Clave);
         await smtp.SendAsync(correo);
         await smtp.DisconnectAsync(true);
+        await Task.Delay(_config.PausaEntreEnviosMs);
     }
 }

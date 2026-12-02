@@ -1,11 +1,9 @@
 @Monolegal.Facturas.Api_HostAddress = http://localhost:5283
 
-GET {{Monolegal.Facturas.Api_HostAddress}}/openapi/v1.json
+GET {{Monolegal.Facturas.Api_HostAddress}}/api/facturas
 Accept: application/json
 
 ###
 
-GET {{Monolegal.Facturas.Api_HostAddress}}/weatherforecast/
+POST {{Monolegal.Facturas.Api_HostAddress}}/api/recordatorios/procesar
 Accept: application/json
-
-###

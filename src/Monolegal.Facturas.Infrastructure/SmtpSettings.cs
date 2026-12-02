@@ -7,4 +7,5 @@ public class SmtpSettings
     public string Usuario { get; set; } = string.Empty;
     public string Clave { get; set; } = string.Empty;
     public string Remitente { get; set; } = "cobranza@monolegal.test";
+    public int PausaEntreEnviosMs { get; set; } = 1500;
 }
