@@ -9,6 +9,7 @@ namespace Monolegal.Facturas.Infrastructure;
 public class SmtpEmailService : IEmailService
 {
     private readonly SmtpSettings _config;
+    private DateTime? _ultimoEnvio;
 
     public SmtpEmailService(SmtpSettings config)
     {
@@ -17,6 +18,8 @@ public class SmtpEmailService : IEmailService
 
     public async Task EnviarAsync(string destinatario, string asunto, string mensaje)
     {
+        await EsperarLimiteDelProveedorAsync();
+
         var correo = new MimeMessage();
         correo.From.Add(MailboxAddress.Parse(_config.Remitente));
         correo.To.Add(MailboxAddress.Parse(destinatario));
@@ -28,6 +31,19 @@ public class SmtpEmailService : IEmailService
         await smtp.AuthenticateAsync(_config.Usuario, _config.Clave);
         await smtp.SendAsync(correo);
         await smtp.DisconnectAsync(true);
-        await Task.Delay(_config.PausaEntreEnviosMs);
+
+        _ultimoEnvio = DateTime.UtcNow;
+    }
+
+    // Espera solo el tiempo que falte desde el envío anterior (límite del proveedor de correo).
+    private async Task EsperarLimiteDelProveedorAsync()
+    {
+        if (_ultimoEnvio is not { } ultimo) return;
+
+        var espera = TimeSpan.FromMilliseconds(_config.PausaEntreEnviosMs) - (DateTime.UtcNow - ultimo);
+        if (espera > TimeSpan.Zero)
+        {
+            await Task.Delay(espera);
+        }
     }
 }

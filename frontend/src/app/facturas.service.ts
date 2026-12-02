@@ -27,6 +27,11 @@ export interface ResultadoProceso {
   detalle: string[];
 }
 
+export interface EstadoEjecucion {
+  enProceso: boolean;
+  ultimoResultado: ResultadoProceso | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class FacturasService {
   private readonly http = inject(HttpClient);
@@ -36,7 +41,11 @@ export class FacturasService {
     return this.http.get<ResumenFacturas>(`${this.apiUrl}/facturas`);
   }
 
-  procesarRecordatorios(): Observable<ResultadoProceso> {
-    return this.http.post<ResultadoProceso>(`${this.apiUrl}/recordatorios/procesar`, {});
+  procesarRecordatorios(): Observable<EstadoEjecucion> {
+    return this.http.post<EstadoEjecucion>(`${this.apiUrl}/recordatorios/procesar`, {});
+  }
+
+  obtenerEstado(): Observable<EstadoEjecucion> {
+    return this.http.get<EstadoEjecucion>(`${this.apiUrl}/recordatorios/estado`);
   }
 }

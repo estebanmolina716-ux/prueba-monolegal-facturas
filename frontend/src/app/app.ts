@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { EstadoFactura, FacturasService, ResultadoProceso, ResumenFacturas } from './facturas.service';
 
@@ -8,8 +8,9 @@ import { EstadoFactura, FacturasService, ResultadoProceso, ResumenFacturas } fro
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements OnInit {
+export class App implements OnInit, OnDestroy {
   private readonly servicio = inject(FacturasService);
+  private intervalo?: ReturnType<typeof setInterval>;
 
   protected readonly resumen = signal<ResumenFacturas | null>(null);
   protected readonly resultado = signal<ResultadoProceso | null>(null);
@@ -27,9 +28,12 @@ export class App implements OnInit {
     this.cargar();
   }
 
-  cargar(): void {
-    this.cargando.set(true);
-    this.error.set(null);
+  ngOnDestroy(): void {
+    clearInterval(this.intervalo);
+  }
+
+  cargar(mostrarCargando = true): void {
+    if (mostrarCargando) this.cargando.set(true);
     this.servicio.obtenerResumen().subscribe({
       next: (datos) => {
         this.resumen.set(datos);
@@ -47,16 +51,30 @@ export class App implements OnInit {
     this.resultado.set(null);
     this.error.set(null);
     this.servicio.procesarRecordatorios().subscribe({
-      next: (datos) => {
-        this.resultado.set(datos);
-        this.procesando.set(false);
-        this.cargar();
-      },
-      error: () => {
-        this.error.set('Ocurrió un error al procesar los recordatorios.');
+      next: () => this.seguirProceso(),
+      error: (e) => {
+        this.error.set(e.status === 409
+          ? 'Ya hay un proceso de recordatorios en ejecución.'
+          : 'No se pudo iniciar el proceso de recordatorios.');
         this.procesando.set(false);
       }
     });
+  }
+
+  // Consulta cada 2 segundos: la tabla se actualiza en vivo mientras se envían los correos.
+  private seguirProceso(): void {
+    clearInterval(this.intervalo);
+    this.intervalo = setInterval(() => {
+      this.cargar(false);
+      this.servicio.obtenerEstado().subscribe((estado) => {
+        if (!estado.enProceso) {
+          clearInterval(this.intervalo);
+          this.resultado.set(estado.ultimoResultado);
+          this.procesando.set(false);
+          this.cargar(false);
+        }
+      });
+    }, 2000);
   }
 
   nombreEstado(estado: EstadoFactura): string {

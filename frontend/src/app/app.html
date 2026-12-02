@@ -5,7 +5,7 @@
       <p>Resumen de facturas por cliente y estado</p>
     </div>
     <button class="boton" (click)="procesar()" [disabled]="procesando() || cargando()">
-      {{ procesando() ? 'Procesando… (puede tardar un minuto)' : 'Procesar recordatorios' }}
+      {{ procesando() ? 'Procesando… (la tabla se actualiza en vivo)' : 'Procesar recordatorios' }}
     </button>
   </header>
 

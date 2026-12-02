@@ -21,6 +21,7 @@ builder.Services.AddScoped<IClienteRepository, MongoClienteRepository>();
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddScoped<ProcesadorRecordatorios>();
 builder.Services.AddScoped<ConsultaFacturas>();
+builder.Services.AddSingleton<Monolegal.Facturas.Api.EjecutorRecordatorios>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));

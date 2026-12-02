@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Monolegal.Facturas.Application;
 
 namespace Monolegal.Facturas.Api.Controllers;
 
@@ -7,14 +6,20 @@ namespace Monolegal.Facturas.Api.Controllers;
 [Route("api/[controller]")]
 public class RecordatoriosController : ControllerBase
 {
-    private readonly ProcesadorRecordatorios _procesador;
+    private readonly EjecutorRecordatorios _ejecutor;
 
-    public RecordatoriosController(ProcesadorRecordatorios procesador)
+    public RecordatoriosController(EjecutorRecordatorios ejecutor)
     {
-        _procesador = procesador;
+        _ejecutor = ejecutor;
     }
 
     [HttpPost("procesar")]
-    public async Task<ActionResult<ResultadoProceso>> Procesar() =>
-        Ok(await _procesador.ProcesarAsync());
+    public IActionResult Procesar() =>
+        _ejecutor.Iniciar()
+            ? Accepted(new EstadoEjecucion(true, null))
+            : Conflict(new { mensaje = "Ya hay un proceso de recordatorios en ejecución." });
+
+    [HttpGet("estado")]
+    public ActionResult<EstadoEjecucion> Estado() =>
+        Ok(new EstadoEjecucion(_ejecutor.EnProceso, _ejecutor.UltimoResultado));
 }
